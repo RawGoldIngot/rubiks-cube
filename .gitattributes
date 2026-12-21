@@ -1,0 +1,18 @@
+# Auto-detect text files and normalize line endings
+* text=auto eol=lf
+
+# Lock down binary files to prevent corruption
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.mp3 binary
+*.m4a binary
+*.ogg binary
+*.wav binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.glb binary
