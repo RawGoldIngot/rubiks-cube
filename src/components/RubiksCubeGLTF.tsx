@@ -29,6 +29,7 @@ const FACE_MATERIALS = {
 };
 
 const CUBE_STATE_KEY = 'rubiks-cube-state-v1';
+const MODEL_BASE_URL = `${import.meta.env.BASE_URL}assets/models/`;
 
 interface SavedPieceTransform {
   id: string;
@@ -37,10 +38,10 @@ interface SavedPieceTransform {
 }
 
 // Preload models before Canvas mounts
-useGLTF.preload('/assets/models/core.glb');
-useGLTF.preload('/assets/models/center.glb');
-useGLTF.preload('/assets/models/edge.glb');
-useGLTF.preload('/assets/models/corner.glb');
+useGLTF.preload(`${MODEL_BASE_URL}core.glb`);
+useGLTF.preload(`${MODEL_BASE_URL}center.glb`);
+useGLTF.preload(`${MODEL_BASE_URL}edge.glb`);
+useGLTF.preload(`${MODEL_BASE_URL}corner.glb`);
 
 function getPieceTransform(x: number, y: number, z: number): {
   type: PieceType;
@@ -217,10 +218,10 @@ export function RubiksCubeGLTF({
   const pivotRef = useRef<THREE.Group>(null);
   const activeMove = useRef<{ axis: Axis; target: number } | null>(null);
 
-  const coreGltf = useGLTF('/assets/models/core.glb');
-  const centerGltf = useGLTF('/assets/models/center.glb');
-  const edgeGltf = useGLTF('/assets/models/edge.glb');
-  const cornerGltf = useGLTF('/assets/models/corner.glb');
+  const coreGltf = useGLTF(`${MODEL_BASE_URL}core.glb`);
+  const centerGltf = useGLTF(`${MODEL_BASE_URL}center.glb`);
+  const edgeGltf = useGLTF(`${MODEL_BASE_URL}edge.glb`);
+  const cornerGltf = useGLTF(`${MODEL_BASE_URL}corner.glb`);
 
   const spacing = useMemo(() => {
     const box = new THREE.Box3().setFromObject(centerGltf.scene);
