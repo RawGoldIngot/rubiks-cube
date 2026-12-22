@@ -9,7 +9,7 @@ export default defineConfig({
     react(), tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', '**/*.glb'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon.png', '**/*.glb'],
       workbox: {
         // Increase limit if any .glb is over 2 MiB
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,

@@ -113,7 +113,7 @@ export default function App() {
   }, [isAboutOpen]);
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-radial from-slate-800 via-slate-900 to-slate-950 select-none">
+    <div className="relative min-h-dvh w-full overflow-hidden bg-radial from-slate-800 via-slate-900 to-slate-950 select-none">
       <Canvas camera={{ position: [14, 11.5, 14], fov: 35 }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[6, 10, 7]} intensity={1.5} />
