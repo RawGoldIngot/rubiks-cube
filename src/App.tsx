@@ -36,13 +36,28 @@ const FACE_BUTTONS: { label: string; move: Move; prime: Move }[] = [
     move: { axis: 'z', layer: -1, dir: 1 },
     prime: { axis: 'z', layer: -1, dir: -1 },
   },
+  {
+    label: 'M',
+    move: { axis: 'x', layer: 0, dir: 1 },
+    prime: { axis: 'x', layer: 0, dir: -1 },
+  },
+  {
+    label: 'E',
+    move: { axis: 'y', layer: 0, dir: 1 },
+    prime: { axis: 'y', layer: 0, dir: -1 },
+  },
+  {
+    label: 'S',
+    move: { axis: 'z', layer: 0, dir: -1 },
+    prime: { axis: 'z', layer: 0, dir: 1 },
+  },
 ];
 
 export default function App() {
   const queueRef = useRef<Move[]>([]);
   // const [, setTick] = useState(0);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [, setResetSignal] = useState(0);
+  const [resetSignal, setResetSignal] = useState(0);
 
   const enqueueMove = (move: Move) => {
     queueRef.current.push(move);
@@ -84,6 +99,9 @@ export default function App() {
         l: { axis: 'x', layer: -1, dir: (1 * inv) as 1 | -1 },
         f: { axis: 'z', layer: 1, dir: (-1 * inv) as 1 | -1 },
         b: { axis: 'z', layer: -1, dir: (1 * inv) as 1 | -1 },
+        m: { axis: 'x', layer: 0, dir: (1 * inv) as 1 | -1 },
+        e: { axis: 'y', layer: 0, dir: (1 * inv) as 1 | -1 },
+        s: { axis: 'z', layer: 0, dir: (-1 * inv) as 1 | -1 },
       };
 
       const move = keyMap[e.key.toLowerCase()];
@@ -103,7 +121,7 @@ export default function App() {
 
         <Suspense fallback={null}>
           <group position={[0, 0.45, 0]}>
-            <RubiksCubeGLTF queueRef={queueRef} />
+            <RubiksCubeGLTF queueRef={queueRef} resetSignal={resetSignal} />
           </group>
         </Suspense>
 
@@ -208,7 +226,7 @@ export default function App() {
         <p className="hidden text-[11px] text-slate-400 sm:block">
           Keys:{' '}
           <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-slate-200">
-            U D L R F B
+            U D L R F B M E S
           </kbd>{' '}
           &bull; Hold{' '}
           <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-slate-200">
@@ -266,7 +284,7 @@ export default function App() {
                     <span className="text-slate-200">Orbit / Zoom:</span> Click and drag anywhere on the background, or scroll.
                   </li>
                   <li>
-                    <span className="text-slate-200">Face Turns:</span> Click any notation button (<code className="text-slate-200">U D L R F B</code>) or press its matching key.
+                    <span className="text-slate-200">Face Turns:</span> Click any notation button (<code className="text-slate-200">U D L R F B M E S</code>) or press its matching key.
                   </li>
                   <li>
                     <span className="text-slate-200">Prime Turns (&apos;):</span> Click the prime half of a button or hold <kbd className="rounded bg-white/10 px-1 py-0.5 text-slate-200">Shift</kbd> + key.
